@@ -1,0 +1,8 @@
+{
+  "startBpm": 72,
+  "goalBpm": 94,
+  "stepBpm": 0,
+  "repetitions": 2,
+  "secondsPerRepetition": 25,
+  "restSeconds": 10
+}

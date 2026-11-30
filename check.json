@@ -1,0 +1,43 @@
+{
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "app.ps1"
+  ],
+  "expected": {
+    "stageCount": 4,
+    "totalSeconds": 230,
+    "activeSeconds": 200,
+    "stages": [
+      {
+        "bpm": 72,
+        "beginSeconds": 0,
+        "repetitions": 2,
+        "workSeconds": 50,
+        "restAfterSeconds": 10
+      },
+      {
+        "bpm": 80,
+        "beginSeconds": 60,
+        "repetitions": 2,
+        "workSeconds": 50,
+        "restAfterSeconds": 10
+      },
+      {
+        "bpm": 88,
+        "beginSeconds": 120,
+        "repetitions": 2,
+        "workSeconds": 50,
+        "restAfterSeconds": 10
+      },
+      {
+        "bpm": 94,
+        "beginSeconds": 180,
+        "repetitions": 2,
+        "workSeconds": 50,
+        "restAfterSeconds": 0
+      }
+    ]
+  }
+}
