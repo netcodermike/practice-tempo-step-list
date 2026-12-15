@@ -15,29 +15,105 @@
         "beginSeconds": 0,
         "repetitions": 2,
         "workSeconds": 50,
-        "restAfterSeconds": 10
+        "restAfterSeconds": 10,
+        "endWorkSeconds": 50
       },
       {
         "bpm": 80,
         "beginSeconds": 60,
         "repetitions": 2,
         "workSeconds": 50,
-        "restAfterSeconds": 10
+        "restAfterSeconds": 10,
+        "endWorkSeconds": 110
       },
       {
         "bpm": 88,
         "beginSeconds": 120,
         "repetitions": 2,
         "workSeconds": 50,
-        "restAfterSeconds": 10
+        "restAfterSeconds": 10,
+        "endWorkSeconds": 170
       },
       {
         "bpm": 94,
         "beginSeconds": 180,
         "repetitions": 2,
         "workSeconds": 50,
-        "restAfterSeconds": 0
+        "restAfterSeconds": 0,
+        "endWorkSeconds": 230
       }
-    ]
-  }
+    ],
+    "restSecondsTotal": 30,
+    "secondsPerRepetition": 25
+  },
+  "edge_cases": [
+    {
+      "input": {
+        "startBpm": 100,
+        "goalBpm": 85,
+        "stepBpm": 9,
+        "repetitions": 2,
+        "secondsPerRepetition": 10
+      },
+      "expected": {
+        "stageCount": 3,
+        "activeSeconds": 60,
+        "totalSeconds": 60,
+        "restSecondsTotal": 0,
+        "secondsPerRepetition": 10,
+        "stages": [
+          {
+            "bpm": 100,
+            "beginSeconds": 0,
+            "repetitions": 2,
+            "workSeconds": 20,
+            "restAfterSeconds": 0,
+            "endWorkSeconds": 20
+          },
+          {
+            "bpm": 91,
+            "beginSeconds": 20,
+            "repetitions": 2,
+            "workSeconds": 20,
+            "restAfterSeconds": 0,
+            "endWorkSeconds": 40
+          },
+          {
+            "bpm": 85,
+            "beginSeconds": 40,
+            "repetitions": 2,
+            "workSeconds": 20,
+            "restAfterSeconds": 0,
+            "endWorkSeconds": 60
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "startBpm": 88,
+        "goalBpm": 88,
+        "stepBpm": 5,
+        "repetitions": 1,
+        "secondsPerRepetition": 10,
+        "restSeconds": 2
+      },
+      "expected": {
+        "stageCount": 1,
+        "totalSeconds": 10,
+        "restSecondsTotal": 0
+      }
+    },
+    {
+      "input": {
+        "startBpm": 88,
+        "goalBpm": 88,
+        "stepBpm": 5,
+        "repetitions": 1,
+        "secondsPerRepetition": 10,
+        "restSeconds": null
+      },
+      "error": "restSeconds must be an integer"
+    }
+  ]
 }
