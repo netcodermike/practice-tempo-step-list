@@ -114,6 +114,19 @@
         "restSeconds": null
       },
       "error": "restSeconds must be an integer"
+    },
+    {
+      "input": [
+        {
+          "startBpm": 72,
+          "goalBpm": 94,
+          "stepBpm": 8,
+          "repetitions": 2,
+          "secondsPerRepetition": 25,
+          "restSeconds": 10
+        }
+      ],
+      "error": "Input must be a JSON object"
     }
   ]
 }

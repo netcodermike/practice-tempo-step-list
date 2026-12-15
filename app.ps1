@@ -37,7 +37,7 @@ function Get-Report($Document) {
 }
 
 try {
-    $document = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -DateKind String
+    $document = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate -DateKind String
     if ($document -isnot [System.Collections.IDictionary]) { throw 'Input must be a JSON object.' }
     Get-Report $document | ConvertTo-Json -Depth 16 -Compress
 } catch {
